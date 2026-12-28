@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA30 PRO — 30-Day Women's Strength, Mobility & Yoga Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidianPlum: '#08070f',
+            roseQuartz: '#f43f5e',
+            softViolet: '#a855f7',
+            mindfulTeal: '#2dd4bf',
+            rewardGold: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE THEME, FEMININE-LUXE AMBIENT GLOWS & FROSTED GLASSMORPHISM
+    ===================================================================== */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #08070f;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Deep Obsidian-Plum Studio Background */
+    .studio-bg {
+      background: linear-gradient(160deg, #08070f 0%, #100c1c 48%, #151024 100%);
+      position: relative;
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.55; }
+      50% { transform: translate(24px, -18px) scale(1.08); opacity: 0.85; }
+    }
+
+    .ambient-orb-1 {
+      position: fixed;
+      top: -120px;
+      left: -100px;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.16) 0%, transparent 70%);
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientFloat 12s ease-in-out infinite;
+    }
+
+    .ambient-orb-2 {
+      position: fixed;
+      top: 15%;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientFloat 15s ease-in-out infinite reverse;
+    }
+
+    .ambient-orb-3 {
+      position: fixed;
+      bottom: -140px;
+      left: 32%;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.12) 0%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Frosted Glassmorphism Cards */
+    .glass-card {
+      background: rgba(20, 16, 36, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(244, 63, 94, 0.32);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.78), 0 0 25px -8px rgba(168, 85, 247, 0.22);
+    }
+
+    .glass-pill {
+      background: rgba(34, 27, 58, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Glowing Stage for SVG Demos */
+    .stage-glow {
+      background: radial-gradient(circle at 50% 60%, rgba(236, 72, 153, 0.14) 0%, rgba(168, 85, 247, 0.08) 45%, rgba(8, 7, 15, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Circular Timer Ring */
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(16, 12, 28, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(244, 63, 94, 0.55); }
+
+    /* =====================================================================
+       16 CUSTOM ANIMATED SVG EXERCISE KEYFRAMES
+    ===================================================================== */
+    /* 1. Tempo Sumo Squats */
+    @keyframes sumo-drop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(24px); } }
+    @keyframes sumo-leg-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(22deg); } }
+    @keyframes sumo-leg-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
+    .anim-sumo-body { animation: sumo-drop 2.2s ease-in-out infinite; }
+    .anim-sumo-leg-l { transform-origin: 86px 96px; animation: sumo-leg-l 2.2s ease-in-out infinite; }
+    .anim-sumo-leg-r { transform-origin: 114px 96px; animation: sumo-leg-r 2.2s ease-in-out infinite; }
+
+    /* 2. Tempo Glute Bridges */
+    @keyframes bridge-hips { 0%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-25deg); } }
+    .anim-bridge { transform-origin: 68px 132px; animation: bridge-hips 2.3s ease-in-out infinite; }
+
+    /* 3. Controlled Reverse Lunges */
+    @keyframes lunge-drop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+    @keyframes lunge-front { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-36deg); } }
+    @keyframes lunge-back { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(42deg); } }
+    .anim-lunge-body { animation: lunge-drop 2.1s ease-in-out infinite; }
+    .anim-lunge-front { transform-origin: 100px 94px; animation: lunge-front 2.1s ease-in-out infinite; }
+    .anim-lunge-back { transform-origin: 100px 94px; animation: lunge-back 2.1s ease-in-out infinite; }
+
+    /* 4. Push-Ups */
+    @keyframes pushup-body { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-15deg); } }
+    @keyframes pushup-arm { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.58); } }
+    .anim-pushup-body { transform-origin: 158px 132px; animation: pushup-body 1.9s ease-in-out infinite; }
+    .anim-pushup-arm { transform-origin: 68px 134px; animation: pushup-arm 1.9s ease-in-out infinite; }
+
+    /* 5. Pike Shoulder Press */
+    @keyframes pike-dip { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, 16px); } }
+    .anim-pike-upper { animation: pike-dip 2.0s ease-in-out infinite; }
+
+    /* 6. Floor Tricep Dips */
+    @keyframes dip-move { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(15px); } }
+    .anim-dip-body { animation: dip-move 1.8s ease-in-out infinite; }
+
+    /* 7. Core Plank Hold */
+    @keyframes plank-breathe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+    @keyframes core-glow { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 0.85; transform: scale(1.18); } }
+    .anim-plank { animation: plank-breathe 2.6s ease-in-out infinite; }
+    .anim-core-glow { transform-origin: 106px 112px; animation: core-glow 2.6s ease-in-out infinite; }
+
+    /* 8. Slow Dead Bug */
+    @keyframes db-arm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-55deg); } }
+    @keyframes db-leg { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(45deg); } }
+    .anim-db-arm { transform-origin: 76px 124px; animation: db-arm 2.2s ease-in-out infinite; }
+    .anim-db-leg { transform-origin: 118px 126px; animation: db-leg 2.2s ease-in-out infinite; }
+
+    /* 9. Prone Back Pulls / Superman Rows */
+    @keyframes sm-upper { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
+    @keyframes sm-lower { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+    @keyframes sm-row { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(18px); } }
+    .anim-sm-upper { transform-origin: 100px 130px; animation: sm-upper 2.2s ease-in-out infinite; }
+    .anim-sm-lower { transform-origin: 100px 130px; animation: sm-lower 2.2s ease-in-out infinite; }
+    .anim-sm-row { animation: sm-row 2.2s ease-in-out infinite; }
+
+    /* 10. Cat-Cow Spine Flow */
+    @keyframes catcow-arch { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
+    @keyframes catcow-head { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-8px); } }
+    .anim-catcow-spine { animation: catcow-arch 2.8s ease-in-out infinite; }
+    .anim-catcow-head { animation: catcow-head 2.8s ease-in-out infinite; }
+
+    /* 11. 90/90 Hip Opener Flow */
+    @keyframes hip90-sway { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+    .anim-hip90 { transform-origin: 100px 128px; animation: hip90-sway 2.6s ease-in-out infinite; }
+
+    /* 12. Deep Hamstring & Side Stretch */
+    @keyframes stretch-sway { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+    .anim-stretch { transform-origin: 100px 98px; animation: stretch-sway 3.0s ease-in-out infinite; }
+
+    /* 13. Downward Dog to Cobra Flow */
+    @keyframes ddc-hips { 0%, 100% { transform: translateY(-28px); } 50% { transform: translateY(22px); } }
+    @keyframes ddc-head { 0%, 100% { transform: translate(8px, 16px); } 50% { transform: translate(-8px, -18px); } }
+    .anim-ddc-hips { animation: ddc-hips 3.2s ease-in-out infinite; }
+    .anim-ddc-head { animation: ddc-head 3.2s ease-in-out infinite; }
+
+    /* 14. Warrior II Hold */
+    @keyframes w2-breathe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
+    .anim-w2 { animation: w2-breathe 2.8s ease-in-out infinite; }
+
+    /* 15. Yoga Bridge (Setu Bandhasana) */
+    @keyframes ybridge-lift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-16px); } }
+    .anim-ybridge { animation: ybridge-lift 3.0s ease-in-out infinite; }
+
+    /* 16. Child's Pose (Balasana) */
+    @keyframes child-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.06); } }
+    .anim-child { transform-origin: 100px 134px; animation: child-breathe 3.4s ease-in-out infinite; }
+
+    /* =====================================================================
+       REWARD ANIMATIONS: FLOATING +XP, FLAME FLICKER, SHINE SWEEP, TROPHY
+    ===================================================================== */
+    @keyframes floatUpXP {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+    .xp-float-tag {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      text-shadow: 0 0 14px rgba(245, 158, 11, 0.75), 0 2px 6px rgba(0, 0, 0, 0.8);
+      animation: floatUpXP 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardShineSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .card-reward-flash {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(245, 158, 11, 0.65) !important;
+      box-shadow: 0 0 28px -6px rgba(245, 158, 11, 0.45) !important;
+    }
+    .card-reward-flash::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.25), transparent);
+      animation: cardShineSweep 0.75s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.65)); }
+      35% { transform: scale(1.14, 0.94) rotate(3deg); filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85)); }
+      70% { transform: scale(0.96, 1.1) rotate(-2deg); filter: drop-shadow(0 0 9px rgba(244, 63, 94, 0.75)); }
+    }
+    .flame-active {
+      animation: flameFlicker 1.35s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes trophyPop {
+      0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-trophy-pop {
+      animation: trophyPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes badgeGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.28); }
+      50% { box-shadow: 0 0 22px 2px rgba(245, 158, 11, 0.22); }
+    }
+    .badge-unlocked-card {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(20, 16, 36, 0.72));
+      border-color: rgba(245, 158, 11, 0.42) !important;
+      animation: badgeGlowPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes dayPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45); }
+      50% { box-shadow: 0 0 16px 2px rgba(168, 85, 247, 0.38); }
+    }
+    .day-active-pulse {
+      animation: dayPulseGlow 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="studio-bg min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-200">
+
+  <!-- Full-Viewport Confetti & Sparkle Particle Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-[75] pointer-events-none w-full h-full"></canvas>
+
+  <!-- Ambient Animated Glow Orbs -->
+  <div class="ambient-orb-1"></div>
+  <div class="ambient-orb-2"></div>
+  <div class="ambient-orb-3"></div>
+
+  <!-- ================= STICKY TOP NAVBAR ================= -->
+  <nav class="sticky top-0 z-40 border-b border-white/10 bg-[#08070f]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-violet-600 flex items-center justify-center shadow-lg shadow-rose-500/25 font-display font-black text-white text-base tracking-tight">
+          A30
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-white">AURA30</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-rose-400 to-violet-400 text-slate-950">PRO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Women's Strength, Mobility &amp; Yoga Studio</p>
+        </div>
+      </div>
+
+      <!-- Right Navbar Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Editable User Profile Pill -->
+        <button onclick="openNameModal()" title="Edit Your Name"
+          class="glass-pill hover:border-rose-400/50 px-2.5 sm:px-3.5 py-1.5 rounded-xl flex items-center gap-2 transition-all group">
+          <span id="nav-avatar" class="w-6 h-6 rounded-lg bg-gradient-to-br from-rose-400 to-violet-500 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center">A</span>
+          <span id="nav-user-name" class="text-xs sm:text-sm font-bold text-slate-100 max-w-[90px] sm:max-w-[140px] truncate">Aanya</span>
+          <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+          </svg>
+        </button>
+
+        <!-- Native Browser Full-Screen Toggle -->
+        <button id="btn-nav-fullscreen" onclick="toggleBrowserFullscreen()" title="Toggle Full Screen"
+          class="glass-pill hover:border-violet-400/50 px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-violet-300 transition-all">
+          <span id="nav-fs-icon">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+          </span>
+          <span id="nav-fs-label" class="hidden md:inline">Full Screen</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" onclick="toggleSound()" title="Toggle Sound Cues"
+          class="glass-pill p-2 rounded-xl hover:border-teal-400/50 text-slate-200 transition-all">
+          <!-- Icon injected via JS -->
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="openResetModal()" title="Reset Progress"
+          class="glass-pill px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-rose-500/15 hover:border-rose-500/40 transition-all">
+          Reset
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN STUDIO CONTENT ================= -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- PERSONALIZED HERO BANNER + RANK & XP PROGRESS -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 mb-6 relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-72 h-72 bg-gradient-to-bl from-rose-500/15 via-violet-500/12 to-transparent rounded-bl-full pointer-events-none"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+              <span id="hero-blueprint-label">Aanya's 30-Day Strength, Mobility &amp; Yoga Blueprint</span>
+            </div>
+            <!-- Live Rank Pill -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-extrabold">
+              <span>✨</span>
+              <span id="hero-rank-badge">LVL 1 • STARTER</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl sm:text-4xl font-display font-black tracking-tight text-white">
+              Build your strength, <span id="hero-user-name" class="bg-gradient-to-r from-rose-400 via-fuchsia-400 to-teal-300 bg-clip-text text-transparent">Aanya</span>
+            </h1>
+            <button onclick="openNameModal()" title="Edit Name"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-rose-300 transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" /></svg>
+              Edit Name
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300/80 mt-1.5 max-w-2xl">
+            100% focused on muscle building, joint mobility, deep stretching, and restorative yoga flows. Zero weight-loss pressure—just pure strength, posture, and mindful movement.
+          </p>
+
+          <!-- Animated XP Progress Bar -->
+          <div class="mt-4 max-w-md">
+            <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+              <span class="text-amber-300 font-mono-num"><span id="hero-xp-current">0</span> XP</span>
+              <span id="hero-xp-next" class="text-slate-400 font-mono-num">150 XP to Rising</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden border border-white/10">
+              <div id="hero-xp-bar" class="h-full bg-gradient-to-r from-rose-500 via-violet-400 to-teal-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Controls: 5-Min Gentle Flow Saver + Difficulty Switcher -->
+        <div class="flex flex-col sm:items-end gap-3 shrink-0">
+          <!-- 5-Min Gentle Flow Saver CTA -->
+          <button onclick="startGentleFlowSaver()"
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 via-violet-400 to-fuchsia-400 hover:brightness-110 active:scale-95 text-slate-950 font-display font-black text-xs sm:text-sm shadow-lg shadow-violet-500/25 transition-all flex items-center justify-center gap-2">
+            <span>🪷</span>
+            <span>5-Min Gentle Flow Saver</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-slate-950/20 text-[10px] font-mono-num font-extrabold">+50 XP</span>
+          </button>
+
+          <div class="flex flex-col sm:items-end gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Training Level</span>
+            <div class="glass-pill rounded-xl p-1 flex items-center gap-1 text-xs font-bold">
+              <button id="btn-diff-beginner" onclick="setDifficulty('beginner')" class="px-3.5 py-2 rounded-lg transition-all">Beginner</button>
+              <button id="btn-diff-intermediate" onclick="setDifficulty('intermediate')" class="px-3.5 py-2 rounded-lg transition-all">Intermediate</button>
+              <button id="btn-diff-pro" onclick="setDifficulty('pro')" class="px-3.5 py-2 rounded-lg transition-all">Pro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXECUTIVE KPI DASHBOARD (5 CARDS - NO CALORIES) ================= -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+      <!-- 1. 30-Day Progress -->
+      <div class="glass-card glass-card-hover rounded-2xl p-4 col-span-2 md:col-span-1">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">30-Day Progress</span>
+          <span id="stat-overall-pct" class="font-mono-num text-sm font-extrabold text-rose-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden">
+          <div id="stat-overall-bar" class="h-full bg-gradient-to-r from-rose-500 via-violet-400 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="stat-exercises-count" class="text-[11px] text-slate-400 mt-2">0 of 166 moves</p>
+      </div>
+
+      <!-- 2. Days Completed -->
+      <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Days Done</span>
+          <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span id="stat-days-done">0</span><span class="text-sm font-semibold text-slate-500">/30</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center border border-teal-500/25">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- 3. Current Streak -->
+      <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fire Streak</span>
+          <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span id="stat-streak">0</span> <span class="text-xs font-sans font-semibold text-slate-400">days</span>
+          </div>
+        </div>
+        <div id="streak-flame-box" class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center border border-rose-500/25">
+          <svg id="streak-flame-svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.545 3.75 3.75 0 013.255 3.717z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4. Active Time -->
+      <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Time</span>
+          <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span id="stat-minutes">0</span> <span class="text-xs font-sans font-semibold text-slate-400">min</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center border border-violet-500/25">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- 5. Strength & Yoga Balance -->
+      <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-center justify-between">
+        <div class="min-w-0">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Strength &amp; Yoga</span>
+          <div class="font-mono-num text-lg sm:text-xl font-extrabold text-white mt-1.5 flex items-center gap-1.5 flex-wrap">
+            <span class="text-rose-400"><span id="stat-strength-count">0</span><span class="text-[10px] font-sans ml-0.5 text-rose-300/80">Str</span></span>
+            <span class="text-slate-600 text-xs">•</span>
+            <span class="text-teal-300"><span id="stat-flow-count">0</span><span class="text-[10px] font-sans ml-0.5 text-teal-200/80">Flow</span></span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-300 flex items-center justify-center border border-fuchsia-500/25 shrink-0 text-lg">
+          🧘‍♀️
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAIN 2-COLUMN WORKSPACE ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN (7 cols): LIVE STUDIO TIMER + EXERCISE TRACKER -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- ACTIVE WORKOUT & TIMER PANEL -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <!-- Header & Action Buttons -->
+          <div class="flex flex-wrap items-start sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="stage-phase-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                  WORK
+                </span>
+                <span id="stage-category-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                  STRENGTH
+                </span>
+                <span id="stage-muscle-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/25">
+                  Glutes, Inner Thighs &amp; Quads
+                </span>
+              </div>
+              <h2 id="stage-exercise-name" class="text-xl sm:text-2xl font-display font-black text-white mt-1.5">Tempo Sumo Squats</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Full-Screen Workout Studio Overlay Trigger -->
+              <button onclick="openStudioOverlay(false)"
+                class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-violet-500/35 text-violet-300 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+                Full-Screen Studio
+              </button>
+
+              <!-- Start Full Day Guided Mode -->
+              <button onclick="startFullDayWorkout()"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 hover:brightness-110 active:scale-95 text-white text-xs font-extrabold shadow-lg shadow-rose-500/25 transition-all flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Start Full Day Guided
+              </button>
+            </div>
+          </div>
+
+          <!-- Animation Stage + Circular Timer Ring -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+            <!-- Animated SVG Demo -->
+            <div class="stage-glow rounded-2xl p-4 flex flex-col items-center justify-center min-h-[220px] relative">
+              <div id="stage-svg-container" class="w-52 h-40 flex items-center justify-center">
+                <!-- Animated SVG injected via JS -->
+              </div>
+              <p id="stage-breathing-tip" class="text-[11px] font-medium text-slate-300/80 text-center mt-2">
+                Inhale slowly lowering down, exhale pressing through heels.
+              </p>
+            </div>
+
+            <!-- Circular Progress Ring -->
+            <div class="flex flex-col items-center justify-center">
+              <div class="relative w-44 h-44 flex items-center justify-center">
+                <svg class="w-44 h-44" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                  <circle id="timer-ring" cx="90" cy="90" r="78" fill="none" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="490.09" stroke-dashoffset="0" class="timer-ring-circle" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="timer-display" class="font-mono-num text-4xl font-extrabold text-white tracking-tight">00:30</span>
+                  <span id="timer-sublabel" class="text-xs font-semibold text-slate-400 mt-1">Ready to begin</span>
+                </div>
+              </div>
+
+              <!-- Timer Controls -->
+              <div class="flex items-center gap-2 mt-4">
+                <button onclick="prevExercise()" title="Previous Move" class="glass-pill p-2.5 rounded-xl hover:border-white/25 text-slate-300 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16.811c0 .864-.933 1.405-1.683.977l-7.108-4.062a1.125 1.125 0 010-1.953l7.108-4.062A1.125 1.125 0 0121 8.688v8.123zM11.25 16.811c0 .864-.933 1.405-1.683.977l-7.108-4.062a1.125 1.125 0 010-1.953l7.108-4.062a1.125 1.125 0 011.683.977v8.123z"/></svg>
+                </button>
+                <button onclick="toggleTimer()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-500 hover:brightness-110 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25 transition-all">
+                  <span id="timer-play-label">Play</span>
+                </button>
+                <button onclick="resetCurrentTimer()" title="Reset Timer" class="glass-pill p-2.5 rounded-xl hover:border-white/25 text-slate-300 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                </button>
+                <button onclick="addTenSeconds()" title="Add 10 Seconds" class="glass-pill px-3 py-2.5 rounded-xl text-xs font-mono-num font-bold text-slate-200 hover:border-teal-400/40 transition-all">
+                  +10s
+                </button>
+                <button onclick="skipToNextExercise()" title="Skip to Next" class="glass-pill p-2.5 rounded-xl hover:border-white/25 text-slate-300 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8.688c0-.864.933-1.405 1.683-.977l7.108 4.062a1.125 1.125 0 010 1.953l-7.108 4.062A1.125 1.125 0 013 16.81V8.688zM12.75 8.688c0-.864.933-1.405 1.683-.977l7.108 4.062a1.125 1.125 0 010 1.953l-7.108 4.062a1.125 1.125 0 01-1.683-.977V8.688z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Cue Strip -->
+          <div class="mt-5 p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/25 flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            <p id="stage-form-cue" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Stand wide with toes angled out 45°. Lower slowly for 3 seconds, squeeze glutes at the top.
+            </p>
+          </div>
+        </section>
+
+        <!-- EXERCISE-WISE TRACKER LIST -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span id="day-week-label" class="text-xs font-bold uppercase tracking-wider text-violet-400">Week 1 • Mind-Muscle &amp; Mobility Base</span>
+              <h3 id="day-title" class="text-lg sm:text-xl font-display font-black text-white mt-0.5">Day 1 — Glutes &amp; Lower Body Strength</h3>
+            </div>
+            <div class="text-right">
+              <span id="day-progress-text" class="font-mono-num text-sm font-extrabold text-rose-400">0 / 6 Done</span>
+              <div class="w-32 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                <div id="day-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="exercise-list" class="space-y-3">
+            <!-- Exercise rows rendered via JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): 30-DAY PROGRESSIVE ROADMAP + BADGE VAULT -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-display font-black text-white">30-Day Roadmap</h3>
+              <p class="text-xs text-slate-400">Strength, Mobility &amp; Yoga progression</p>
+            </div>
+            <span id="calendar-difficulty-tag" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/25">
+              Beginner
+            </span>
+          </div>
+
+          <!-- Week Quick Jump Tabs -->
+          <div class="grid grid-cols-4 gap-1.5 mb-4">
+            <button onclick="scrollToWeek(1)" class="px-2 py-2 rounded-xl text-xs font-bold bg-slate-900/80 hover:bg-rose-500/20 hover:text-rose-300 border border-white/5 transition-all">W1 Base</button>
+            <button onclick="scrollToWeek(2)" class="px-2 py-2 rounded-xl text-xs font-bold bg-slate-900/80 hover:bg-violet-500/20 hover:text-violet-300 border border-white/5 transition-all">W2 Build</button>
+            <button onclick="scrollToWeek(3)" class="px-2 py-2 rounded-xl text-xs font-bold bg-slate-900/80 hover:bg-fuchsia-500/20 hover:text-fuchsia-300 border border-white/5 transition-all">W3 Sculpt</button>
+            <button onclick="scrollToWeek(4)" class="px-2 py-2 rounded-xl text-xs font-bold bg-slate-900/80 hover:bg-teal-500/20 hover:text-teal-300 border border-white/5 transition-all">W4 Peak</button>
+          </div>
+
+          <!-- 30-Day Grid -->
+          <div id="calendar-grid" class="grid grid-cols-5 gap-2.5">
+            <!-- 30 Day tiles injected via JS -->
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-5 pt-4 border-t border-white/10 text-[11px] text-slate-400">
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span> Done</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Partial</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span> Yoga/Flow</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-rose-400"></span> Active</div>
+          </div>
+        </section>
+
+        <!-- TROPHY & BADGE VAULT -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-display font-black text-white flex items-center gap-2">
+                <span>🏆</span> Achievements &amp; Badges
+              </h3>
+              <p class="text-xs text-slate-400">Celebrate consistency, strength &amp; flow</p>
+            </div>
+            <span id="badge-count-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              0 / 7
+            </span>
+          </div>
+          <div id="badge-vault-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+            <!-- Badges injected via JS -->
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       IMMERSIVE FULL-SCREEN WORKOUT STUDIO OVERLAY
+  ===================================================================== -->
+  <div id="studio-overlay" class="fixed inset-0 z-50 hidden flex-col bg-[#08070f]/98 backdrop-blur-2xl text-white overflow-y-auto">
+    <!-- Top Bar -->
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-violet-500 flex items-center justify-center font-display font-black text-white text-sm">A30</span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="fs-day-label" class="text-sm font-display font-extrabold text-white">Day 1 — Glutes &amp; Lower Body Strength</span>
+            <span id="fs-user-badge" class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-bold text-rose-300">Aanya</span>
+            <span id="fs-xp-pill" class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/35 text-[11px] font-mono-num font-extrabold text-amber-300">+0 XP Session</span>
+          </div>
+          <!-- Session Progress Bar -->
+          <div class="flex items-center gap-2 mt-1">
+            <div class="w-36 sm:w-52 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="fs-session-bar" class="h-full bg-gradient-to-r from-rose-400 via-violet-400 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="fs-session-count" class="font-mono-num text-[11px] text-slate-400">1 / 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-fs-sound" onclick="toggleSound()" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:border-teal-400/50 transition-all" title="Mute / Unmute">
+          <!-- Icon synced via JS -->
+        </button>
+        <button onclick="closeStudioOverlay()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          Exit Studio
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Cinematic Stage -->
+    <div class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+
+        <!-- Giant Animated SVG Stage (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="w-full stage-glow rounded-3xl p-6 sm:p-10 flex flex-col items-center justify-center min-h-[280px] sm:min-h-[360px]">
+            <div id="fs-svg-container" class="w-64 h-52 sm:w-80 sm:h-64 flex items-center justify-center">
+              <!-- Extra-large Animated SVG -->
+            </div>
+          </div>
+
+          <!-- Exercise Info & Cue -->
+          <div class="w-full mt-5 text-center lg:text-left">
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-2">
+              <span id="fs-phase-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-rose-500/20 text-rose-300 border border-rose-500/40">WORK</span>
+              <span id="fs-category-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-500/35">STRENGTH</span>
+              <span id="fs-muscle-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/25">Glutes &amp; Quads</span>
+              <span id="fs-reps-badge" class="px-3 py-1 rounded-full text-xs font-mono-num font-bold bg-white/10 text-slate-200">10 slow reps</span>
+            </div>
+            <h2 id="fs-exercise-name" class="text-3xl sm:text-4xl font-display font-black text-white">Tempo Sumo Squats</h2>
+            <p id="fs-form-cue" class="text-sm text-slate-300 mt-2 max-w-xl mx-auto lg:mx-0">
+              Stand wide with toes angled out 45°. Lower slowly for 3 seconds, squeeze glutes at the top.
+            </p>
+          </div>
+        </div>
+
+        <!-- Giant Circular Timer & Big Touch Controls (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center">
+            <svg class="w-60 h-60 sm:w-64 sm:h-64" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" />
+              <circle id="fs-timer-ring" cx="110" cy="110" r="96" fill="none" stroke="#f43f5e" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="603.19" stroke-dashoffset="0" class="timer-ring-circle" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="fs-timer-display" class="font-mono-num text-5xl sm:text-6xl font-extrabold text-white tracking-tight">00:30</span>
+              <span id="fs-timer-sublabel" class="text-sm font-semibold text-slate-400 mt-1.5">Stay strong &amp; steady</span>
+            </div>
+          </div>
+
+          <!-- Big Touch-Friendly Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button onclick="prevExercise()" class="glass-pill p-3.5 rounded-2xl hover:border-white/30 text-slate-200 transition-all" title="Previous">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16.811c0 .864-.933 1.405-1.683.977l-7.108-4.062a1.125 1.125 0 010-1.953l7.108-4.062A1.125 1.125 0 0121 8.688v8.123zM11.25 16.811c0 .864-.933 1.405-1.683.977l-7.108-4.062a1.125 1.125 0 010-1.953l7.108-4.062a1.125 1.125 0 011.683.977v8.123z"/></svg>
+            </button>
+            <button onclick="toggleTimer()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 hover:brightness-110 active:scale-95 text-white font-display font-black text-lg shadow-xl shadow-rose-500/25 transition-all">
+              <span id="fs-play-label">Play</span>
+            </button>
+            <button onclick="skipToNextExercise()" class="glass-pill p-3.5 rounded-2xl hover:border-white/30 text-slate-200 transition-all" title="Next">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8.688c0-.864.933-1.405 1.683-.977l7.108 4.062a1.125 1.125 0 010 1.953l-7.108 4.062A1.125 1.125 0 013 16.81V8.688zM12.75 8.688c0-.864.933-1.405 1.683-.977l7.108 4.062a1.125 1.125 0 010 1.953l-7.108 4.062a1.125 1.125 0 01-1.683-.977V8.688z"/></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 mt-3">
+            <button onclick="resetCurrentTimer()" class="glass-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all">Reset</button>
+            <button onclick="addTenSeconds()" class="glass-pill px-4 py-2 rounded-xl text-xs font-mono-num font-bold text-teal-300 hover:border-teal-400/40 transition-all">+10s</button>
+          </div>
+
+          <!-- Up Next Preview Pill -->
+          <div class="w-full mt-6 p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Up Next</span>
+            <span id="fs-up-next" class="text-sm font-bold text-teal-300 truncate">Tempo Glute Bridges</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EDIT USER NAME MODAL ================= -->
+  <div id="name-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 shadow-2xl border-rose-500/25">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-lg font-display font-black text-white">Edit Your Name</h4>
+        <button onclick="closeNameModal()" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Personalize your 30-day strength, mobility &amp; yoga studio dashboard.</p>
+      <input id="input-user-name" type="text" maxlength="24" placeholder="Enter your name..."
+        class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 focus:border-rose-400 focus:outline-none text-sm font-bold text-white placeholder-slate-500" />
+      <div class="flex items-center gap-3 mt-5">
+        <button onclick="closeNameModal()" class="flex-1 py-2.5 rounded-xl glass-pill text-xs font-bold text-slate-300 hover:text-white transition-all">Cancel</button>
+        <button onclick="saveUserName()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-violet-500 text-white text-xs font-extrabold shadow-lg shadow-rose-500/25 transition-all">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESET CONFIRMATION MODAL ================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-rose-500/25">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-3 border border-rose-500/25">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+      </div>
+      <h4 class="text-lg font-display font-black text-white">Reset All Progress?</h4>
+      <p class="text-xs text-slate-400 mt-1.5">This clears all completed moves, XP, badges, streak, and active minutes. Your saved name will remain.</p>
+      <div class="flex items-center gap-3 mt-6">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl glass-pill text-xs font-bold text-slate-300 hover:text-white transition-all">Cancel</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-lg shadow-rose-500/25 transition-all">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DAY COMPLETION CELEBRATION MODAL (NO CALORIES) ================= -->
+  <div id="day-complete-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/80 backdrop-blur-lg p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-amber-500/40 relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-rose-400 via-violet-400 to-teal-400"></div>
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-rose-400/25 to-violet-500/25 border border-amber-400/45 flex items-center justify-center mx-auto mb-4 text-4xl animate-trophy-pop shadow-xl shadow-rose-500/20">
+        🏆
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-500/35 text-teal-300 text-[11px] font-extrabold uppercase tracking-widest mb-2">
+        Session Complete
+      </span>
+      <h3 id="dc-title" class="text-2xl sm:text-3xl font-display font-black text-white">Day 1 Complete!</h3>
+      <p id="dc-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">Amazing strength and grace, Aanya. You showed up for yourself today!</p>
+
+      <div class="grid grid-cols-3 gap-2.5 mt-5">
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-amber-500/25">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Bonus XP</div>
+          <div id="dc-xp" class="font-mono-num text-lg font-extrabold text-amber-400 mt-0.5">+150</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-teal-500/25">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Moves Done</div>
+          <div id="dc-moves" class="font-mono-num text-lg font-extrabold text-teal-300 mt-0.5">6 / 6</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-rose-500/25">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Streak</div>
+          <div class="font-mono-num text-lg font-extrabold text-rose-400 mt-0.5 flex items-center justify-center gap-1">
+            <span>🔥</span><span id="dc-streak">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mt-6">
+        <button onclick="closeDayCompleteModal()" class="flex-1 py-3 rounded-xl glass-pill text-xs font-bold text-slate-300 hover:text-white transition-all">Stay Here</button>
+        <button onclick="continueToNextDay()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 hover:brightness-110 text-white text-xs font-extrabold shadow-lg shadow-rose-500/25 transition-all">Continue to Next Day →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEVEL-UP CELEBRATION MODAL ================= -->
+  <div id="levelup-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/80 backdrop-blur-lg p-4">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border-amber-400/50">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-400 via-fuchsia-500 to-amber-400 text-white flex items-center justify-center mx-auto mb-3 text-3xl font-black animate-trophy-pop shadow-lg shadow-rose-500/30">
+        ✨
+      </div>
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Rank Promotion!</span>
+      <h3 id="lu-rank-title" class="text-2xl font-display font-black text-white mt-1">LVL 2 • RISING</h3>
+      <p id="lu-desc" class="text-xs text-slate-300 mt-1.5">Your strength, mobility, and consistency are shining. Keep building your aura!</p>
+      <button onclick="closeLevelUpModal()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-violet-500 text-white font-display font-black text-sm shadow-lg shadow-rose-500/25">
+        Love It! Let's Go
+      </button>
+    </div>
+  </div>
+
+  <!-- GOLDEN TROPHY BADGE UNLOCK TOAST -->
+  <div id="badge-toast" class="fixed top-20 right-5 z-[78] translate-x-[130%] opacity-0 transition-all duration-500 pointer-events-none">
+    <div class="glass-card px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-slate-900/95">
+      <div id="badge-toast-icon" class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-xl">🏆</div>
+      <div>
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Badge Unlocked!</div>
+        <div id="badge-toast-title" class="text-sm font-display font-black text-white">First Move</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 border-rose-500/35">
+      <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+      <span id="toast-message" class="text-xs sm:text-sm font-bold text-white">Updated!</span>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    /* =====================================================================
+       1. 16-EXERCISE DATABASE (STRENGTH, MOBILITY & YOGA ONLY)
+    ===================================================================== */
+    const EXERCISE_DB = {
+      // --- STRENGTH & MUSCLE BUILDING (9) ---
+      'sumo-squats': {
+        name: 'Tempo Sumo Squats',
+        category: 'STRENGTH',
+        muscle: 'Glutes, Inner Thighs & Quads',
+        cue: 'Stand wide with toes angled out 45°. Lower slowly for 3 seconds, pause at the bottom, and squeeze glutes rising up.',
+        breathing: 'Inhale slowly lowering down, exhale pressing through your heels.',
+        reps: { beginner: '10 slow reps', intermediate: '14 slow reps', pro: '18 tempo reps' }
+      },
+      'glute-bridges': {
+        name: 'Tempo Glute Bridges',
+        category: 'STRENGTH',
+        muscle: 'Glutes & Hamstrings',
+        cue: 'Drive through your heels to lift hips until knees-hips-shoulders align. Hold and squeeze glutes for 2 seconds at the top.',
+        breathing: 'Exhale lifting hips, inhale lowering with full control.',
+        reps: { beginner: '12 reps + 2s hold', intermediate: '16 reps + 2s hold', pro: '22 reps + 2s hold' }
+      },
+      'reverse-lunges': {
+        name: 'Controlled Reverse Lunges',
+        category: 'STRENGTH',
+        muscle: 'Glutes, Quads & Balance',
+        cue: 'Step back smoothly, lower back knee gently toward the mat, keep torso tall, and drive through your front heel.',
+        breathing: 'Inhale stepping back, exhale pushing strongly to standing.',
+        reps: { beginner: '10 slow reps', intermediate: '14 slow reps', pro: '20 slow reps' }
+      },
+      'pushups': {
+        name: 'Incline / Knee-to-Full Push-Ups',
+        category: 'STRENGTH',
+        muscle: 'Chest, Arms & Shoulders',
+        cue: 'Keep elbows tucked at 45° and core braced in a straight line. Drop to knees or elevate hands for strict strength form.',
+        breathing: 'Inhale lowering chest with control, exhale pressing away.',
+        reps: { beginner: '8–10 reps', intermediate: '12–15 reps', pro: '18–22 reps' }
+      },
+      'pike-pushups': {
+        name: 'Pike Shoulder Press',
+        category: 'STRENGTH',
+        muscle: 'Shoulders & Upper Back',
+        cue: 'Form an inverted V with hips high. Lower the crown of your head toward the mat between your hands, then press back up.',
+        breathing: 'Inhale lowering smoothly, exhale pressing through shoulders.',
+        reps: { beginner: '8 reps', intermediate: '12 reps', pro: '16 reps' }
+      },
+      'tricep-dips': {
+        name: 'Floor Tricep Dips',
+        category: 'STRENGTH',
+        muscle: 'Triceps & Rear Shoulders',
+        cue: 'Sit with knees bent, fingers pointing toward hips. Lift hips slightly, bend elbows straight back, and press to full extension.',
+        breathing: 'Inhale bending elbows, exhale extending arms strong.',
+        reps: { beginner: '10 slow reps', intermediate: '15 slow reps', pro: '20 slow reps' }
+      },
+      'forearm-plank': {
+        name: 'Core Plank Hold',
+        category: 'STRENGTH',
+        muscle: 'Deep Core & Pelvic Stability',
+        cue: 'Elbows under shoulders, ribs tucked in, glutes lightly engaged. Maintain a steady, neutral spine without sagging.',
+        breathing: 'Steady, calm nasal breaths — never hold your breath.',
+        reps: { beginner: 'Hold & breathe', intermediate: 'Strong hold', pro: 'Max control hold' }
+      },
+      'dead-bug': {
+        name: 'Slow Dead Bug',
+        category: 'STRENGTH',
+        muscle: 'Deep Abs & Lower Back Support',
+        cue: 'Press lower back gently into the mat. Slowly extend opposite arm and leg out without arching your spine.',
+        breathing: 'Exhale extending arm & leg, inhale returning to center.',
+        reps: { beginner: '10 slow reps', intermediate: '14 slow reps', pro: '20 slow reps' }
+      },
+      'superman-rows': {
+        name: 'Prone Back Pulls / Superman',
+        category: 'STRENGTH',
+        muscle: 'Upper Back & Posture',
+        cue: 'Lie face down, lift chest softly off the mat, and pull elbows back squeezing shoulder blades together for posture strength.',
+        breathing: 'Inhale lifting chest, exhale pulling elbows back.',
+        reps: { beginner: '10 slow reps', intermediate: '14 slow reps', pro: '18 slow reps' }
+      },
+
+      // --- MOBILITY & STRETCHING (3) ---
+      'cat-cow': {
+        name: 'Cat-Cow Spine Flow',
+        category: 'MOBILITY',
+        muscle: 'Spine Mobility & Back Relief',
+        cue: 'On all fours, gently arch your back looking softly forward (Cow), then round your spine tucking chin to chest (Cat).',
+        breathing: 'Inhale into Cow pose, exhale deeply into Cat pose.',
+        reps: { beginner: 'Flow slowly', intermediate: 'Deep spine flow', pro: 'Mindful slow flow' }
+      },
+      'hip-90-90': {
+        name: '90/90 Hip Opener Flow',
+        category: 'MOBILITY',
+        muscle: 'Hips, Pelvis & Flexibility',
+        cue: 'Sit with both knees bent at 90°. Keep chest tall and smoothly rotate knees from side to side to unlock tight hips.',
+        breathing: 'Exhale gently as you lean forward or rotate hips.',
+        reps: { beginner: 'Flow slowly', intermediate: '8 slow switches', pro: '12 deep switches' }
+      },
+      'full-stretch': {
+        name: 'Deep Hamstring & Side Stretch',
+        category: 'MOBILITY',
+        muscle: 'Full Body Flexibility',
+        cue: 'Reach overhead into graceful side bends and gentle forward folds. Soften your knees and let tension melt away.',
+        breathing: 'Deep 4-second inhales and slow 6-second exhales.',
+        reps: { beginner: 'Hold & flow', intermediate: 'Deep stretch', pro: 'Extended flow' }
+      },
+
+      // --- YOGA FLOWS & ASANAS (4) ---
+      'downward-dog-cobra': {
+        name: 'Downward Dog to Cobra Flow',
+        category: 'YOGA',
+        muscle: 'Full Body Yoga & Spine',
+        cue: 'Press hips up and back into Adho Mukha (Downward Dog), then ripple forward softly into Bhujangasana (Cobra).',
+        breathing: 'Exhale lifting to Downward Dog, inhale opening chest in Cobra.',
+        reps: { beginner: 'Flow slowly', intermediate: '6 smooth flows', pro: '8 mindful flows' }
+      },
+      'warrior-two': {
+        name: 'Warrior II Hold — Virabhadrasana',
+        category: 'YOGA',
+        muscle: 'Leg Strength, Hips & Focus',
+        cue: 'Bend front knee over ankle, ground outer edge of back foot, extend arms wide at shoulder height, and gaze over front fingertips.',
+        breathing: 'Deep, grounded breaths — switch sides halfway.',
+        reps: { beginner: 'Hold & breathe', intermediate: 'Deep stance hold', pro: 'Strong grounded hold' }
+      },
+      'bridge-yoga': {
+        name: 'Setu Bandhasana — Yoga Bridge',
+        category: 'YOGA',
+        muscle: 'Heart Opener, Spine & Glutes',
+        cue: 'Press feet firmly into the mat, lift hips and chest gently toward the sky, and relax your shoulders away from your ears.',
+        breathing: 'Slow, expansive chest breaths throughout the hold.',
+        reps: { beginner: 'Hold & breathe', intermediate: 'Mindful backbend', pro: 'Deep heart opener' }
+      },
+      'childs-pose': {
+        name: "Balasana — Child's Pose",
+        category: 'YOGA',
+        muscle: 'Nervous System Calm & Hips',
+        cue: 'Sit hips back toward heels, walk fingertips long ahead of you, rest forehead on the mat, and soften your jaw and shoulders.',
+        breathing: 'Long, restorative belly breaths to calm the nervous system.',
+        reps: { beginner: 'Rest & breathe', intermediate: 'Deep restore', pro: 'Full release' }
+      }
+    };
+
+    const GENTLE_FLOW_EXERCISES = ['cat-cow', 'hip-90-90', 'childs-pose', 'full-stretch'];
+
+    function getCategoryBadgeClasses(category, isLarge = false) {
+      const size = isLarge ? 'px-3 py-1 text-xs' : 'px-2.5 py-0.5 text-[10px]';
+      if (category === 'STRENGTH') {
+        return `${size} rounded-full font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/35`;
+      }
+      if (category === 'MOBILITY') {
+        return `${size} rounded-full font-extrabold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35`;
+      }
+      return `${size} rounded-full font-extrabold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/35`;
+    }
+
+    /* =====================================================================
+       1B. 16 DISTINCT ANIMATED SVG DEMOS
+    ===================================================================== */
+    function getExerciseSVG(type) {
+      const mat = `<rect x="20" y="136" width="160" height="8" rx="4" fill="rgba(168, 85, 247, 0.28)"/>`;
+      const rose = `stroke="#f43f5e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+      const violet = `stroke="#a855f7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+      const teal = `stroke="#2dd4bf" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+      const headRose = `fill="#fb7185"`;
+      const headViolet = `fill="#c084fc"`;
+      const headTeal = `fill="#5eead4"`;
+
+      let figure = '';
+      switch (type) {
+        case 'sumo-squats':
+          figure = `
+            <g class="anim-sumo-body">
+              <circle cx="100" cy="40" r="10" ${headRose}/>
+              <line x1="100" y1="52" x2="100" y2="96" ${rose}/>
+              <polyline points="100,62 84,82 100,86" ${violet}/>
+              <polyline points="100,62 116,82 100,86" ${violet}/>
+              <polyline points="100,96 72,110 68,134" ${rose} class="anim-sumo-leg-l"/>
+              <polyline points="100,96 128,110 132,134" ${rose} class="anim-sumo-leg-r"/>
+            </g>`;
+          break;
+        case 'glute-bridges':
+          figure = `
+            <g>
+              <circle cx="48" cy="126" r="9.5" ${headRose}/>
+              <g class="anim-bridge">
+                <line x1="60" y1="130" x2="116" y2="130" ${rose}/>
+                <line x1="116" y1="130" x2="146" y2="106" ${violet}/>
+              </g>
+              <line x1="146" y1="106" x2="154" y2="134" ${rose}/>
+            </g>`;
+          break;
+        case 'reverse-lunges':
+          figure = `
+            <g class="anim-lunge-body">
+              <circle cx="100" cy="38" r="10" ${headRose}/>
+              <line x1="100" y1="50" x2="100" y2="94" ${rose}/>
+              <line x1="100" y1="60" x2="84" y2="82" ${violet}/>
+              <line x1="100" y1="60" x2="116" y2="82" ${violet}/>
+              <polyline points="100,94 124,112 124,134" ${rose} class="anim-lunge-front"/>
+              <polyline points="100,94 78,116 66,132" ${violet} class="anim-lunge-back"/>
+            </g>`;
+          break;
+        case 'pushups':
+          figure = `
+            <g>
+              <line x1="68" y1="134" x2="68" y2="98" ${violet} class="anim-pushup-arm"/>
+              <g class="anim-pushup-body">
+                <circle cx="52" cy="88" r="9.5" ${headRose}/>
+                <line x1="64" y1="96" x2="158" y2="132" ${rose}/>
+              </g>
+            </g>`;
+          break;
+        case 'pike-pushups':
+          figure = `
+            <g>
+              <line x1="104" y1="62" x2="148" y2="134" ${rose}/>
+              <g class="anim-pike-upper">
+                <line x1="104" y1="62" x2="66" y2="106" ${rose}/>
+                <line x1="66" y1="106" x2="58" y2="134" ${violet}/>
+                <circle cx="54" cy="98" r="9" ${headRose}/>
+              </g>
+            </g>`;
+          break;
+        case 'tricep-dips':
+          figure = `
+            <g>
+              <line x1="66" y1="134" x2="66" y2="102" ${violet}/>
+              <g class="anim-dip-body">
+                <circle cx="66" cy="76" r="9.5" ${headRose}/>
+                <line x1="66" y1="88" x2="98" y2="112" ${rose}/>
+                <polyline points="98,112 128,96 142,134" ${rose}/>
+              </g>
+            </g>`;
+          break;
+        case 'forearm-plank':
+          figure = `
+            <g class="anim-plank">
+              <circle cx="106" cy="112" r="14" fill="#f43f5e" class="anim-core-glow" opacity="0.35"/>
+              <circle cx="50" cy="98" r="9.5" ${headRose}/>
+              <line x1="62" y1="104" x2="156" y2="130" ${rose}/>
+              <polyline points="72,108 68,132 52,132" ${violet}/>
+            </g>`;
+          break;
+        case 'dead-bug':
+          figure = `
+            <g>
+              <circle cx="54" cy="126" r="9.5" ${headRose}/>
+              <line x1="66" y1="128" x2="118" y2="128" ${rose}/>
+              <line x1="76" y1="124" x2="76" y2="86" ${violet} class="anim-db-arm"/>
+              <polyline points="118,128 118,96 148,96" ${rose} class="anim-db-leg"/>
+            </g>`;
+          break;
+        case 'superman-rows':
+          figure = `
+            <g>
+              <g class="anim-sm-upper">
+                <circle cx="60" cy="118" r="9.5" ${headRose}/>
+                <line x1="70" y1="126" x2="100" y2="130" ${rose}/>
+                <polyline points="74,122 50,114 40,118" ${violet} class="anim-sm-row"/>
+              </g>
+              <g class="anim-sm-lower">
+                <line x1="100" y1="130" x2="154" y2="128" ${rose}/>
+              </g>
+            </g>`;
+          break;
+        case 'cat-cow':
+          figure = `
+            <g>
+              <line x1="70" y1="96" x2="68" y2="134" ${violet}/>
+              <line x1="132" y1="96" x2="134" y2="134" ${violet}/>
+              <path d="M70 96 Q101 86 132 96" ${teal} class="anim-catcow-spine"/>
+              <circle cx="56" cy="88" r="9.5" ${headViolet} class="anim-catcow-head"/>
+            </g>`;
+          break;
+        case 'hip-90-90':
+          figure = `
+            <g>
+              <g class="anim-hip90">
+                <circle cx="100" cy="56" r="10" ${headViolet}/>
+                <line x1="100" y1="68" x2="100" y2="126" ${violet}/>
+                <line x1="100" y1="82" x2="76" y2="106" ${teal}/>
+                <line x1="100" y1="82" x2="124" y2="106" ${teal}/>
+              </g>
+              <polyline points="100,126 68,120 62,134" ${violet}/>
+              <polyline points="100,126 132,120 144,134" ${teal}/>
+            </g>`;
+          break;
+        case 'full-stretch':
+          figure = `
+            <g>
+              <line x1="100" y1="98" x2="88" y2="134" ${violet}/>
+              <line x1="100" y1="98" x2="112" y2="134" ${violet}/>
+              <g class="anim-stretch">
+                <circle cx="100" cy="44" r="10" ${headViolet}/>
+                <line x1="100" y1="56" x2="100" y2="98" ${violet}/>
+                <path d="M100 62 Q74 40 94 24" ${teal}/>
+                <path d="M100 62 Q126 40 106 24" ${teal}/>
+              </g>
+            </g>`;
+          break;
+        case 'downward-dog-cobra':
+          figure = `
+            <g>
+              <line x1="56" y1="134" x2="100" y2="96" ${teal} class="anim-ddc-hips"/>
+              <line x1="100" y1="96" x2="150" y2="134" ${teal} class="anim-ddc-hips"/>
+              <circle cx="72" cy="96" r="9.5" ${headTeal} class="anim-ddc-head"/>
+            </g>`;
+          break;
+        case 'warrior-two':
+          figure = `
+            <g class="anim-w2">
+              <circle cx="100" cy="38" r="10" ${headTeal}/>
+              <line x1="100" y1="50" x2="100" y2="94" ${teal}/>
+              <line x1="48" y1="64" x2="152" y2="64" ${violet}/>
+              <polyline points="100,94 128,108 132,134" ${teal}/>
+              <line x1="100" y1="94" x2="64" y2="134" ${teal}/>
+            </g>`;
+          break;
+        case 'bridge-yoga':
+          figure = `
+            <g>
+              <circle cx="48" cy="126" r="9.5" ${headTeal}/>
+              <path d="M60 128 Q102 96 142 110" ${teal} class="anim-ybridge"/>
+              <line x1="142" y1="110" x2="150" y2="134" ${violet}/>
+              <line x1="60" y1="132" x2="112" y2="132" ${violet}/>
+            </g>`;
+          break;
+        default: // 'childs-pose'
+          figure = `
+            <g class="anim-child">
+              <circle cx="62" cy="124" r="9" ${headTeal}/>
+              <path d="M72 124 Q104 102 132 124" ${teal}/>
+              <line x1="132" y1="124" x2="148" y2="132" ${violet}/>
+              <line x1="66" y1="130" x2="36" y2="132" ${violet}/>
+            </g>`;
+          break;
+      }
+      return `<svg viewBox="0 0 200 155" class="w-full h-full overflow-visible drop-shadow-[0_0_12px_rgba(244,63,94,0.28)]">${mat}${figure}</svg>`;
+    }
+
+    /* =====================================================================
+       2. 30-DAY PROGRESSIVE ROADMAP (STRENGTH, MOBILITY & YOGA ONLY)
+    ===================================================================== */
+    const WEEKLY_TEMPLATES = [
+      { type: 'Glutes & Lower Body Strength', isRest: false, exercises: ['sumo-squats', 'glute-bridges', 'reverse-lunges', 'warrior-two', 'hip-90-90', 'childs-pose'] },
+      { type: 'Upper Body, Arms & Posture', isRest: false, exercises: ['pushups', 'pike-pushups', 'tricep-dips', 'superman-rows', 'cat-cow', 'full-stretch'] },
+      { type: 'Yoga Flow & Deep Mobility', isRest: true, exercises: ['cat-cow', 'downward-dog-cobra', 'warrior-two', 'hip-90-90', 'childs-pose'] },
+      { type: 'Deep Core & Pelvic Strength', isRest: false, exercises: ['forearm-plank', 'dead-bug', 'glute-bridges', 'superman-rows', 'bridge-yoga', 'childs-pose'] },
+      { type: 'Full Body Muscle Sculpt', isRest: false, exercises: ['sumo-squats', 'pushups', 'reverse-lunges', 'tricep-dips', 'forearm-plank', 'full-stretch'] },
+      { type: 'Power Yoga & Flexibility', isRest: false, exercises: ['downward-dog-cobra', 'warrior-two', 'bridge-yoga', 'hip-90-90', 'cat-cow', 'full-stretch'] },
+      { type: 'Restorative Yoga & Stretching', isRest: true, exercises: ['cat-cow', 'hip-90-90', 'full-stretch', 'childs-pose'] }
+    ];
+
+    const WEEK_META = [
+      { week: 1, title: 'Mind-Muscle & Mobility Base', bonusSec: 0 },
+      { week: 2, title: 'Strength & Stability Build', bonusSec: 5 },
+      { week: 3, title: 'Muscle Sculpt & Deep Flow', bonusSec: 10 },
+      { week: 4, title: 'Peak Strength & Yoga Mastery', bonusSec: 15 }
+    ];
+
+    const PLAN_30_DAYS = Array.from({ length: 30 }, (_, idx) => {
+      const dayNum = idx + 1;
+      const weekInfo = WEEK_META[Math.min(3, Math.floor(idx / 7))];
+      const template = WEEKLY_TEMPLATES[idx % 7];
+      return {
+        day: dayNum,
+        week: weekInfo.week,
+        weekTitle: weekInfo.title,
+        bonusSec: weekInfo.bonusSec,
+        title: template.type,
+        isRest: template.isRest,
+        exercises: template.exercises
+      };
+    });
+
+    /* =====================================================================
+       3. STATE & LOCALSTORAGE PERSISTENCE
+    ===================================================================== */
+    const STORAGE_KEY = 'aura30_women_studio_v1';
+
+    const RANKS = [
+      { level: 1, name: 'Starter', minXP: 0 },
+      { level: 2, name: 'Rising', minXP: 150 },
+      { level: 3, name: 'Strong', minXP: 450 },
+      { level: 4, name: 'Radiant', minXP: 1000 },
+      { level: 5, name: 'Unstoppable', minXP: 2000 }
+    ];
+
+    const BADGES = [
+      { id: 'first-move', icon: '✨', title: 'First Move', desc: 'Complete 1st exercise' },
+      { id: 'streak-3', icon: '🔥', title: '3-Day Flow', desc: '3-day workout streak' },
+      { id: 'streak-7', icon: '🌸', title: '7-Day Strong', desc: '7-day workout streak' },
+      { id: 'yoga-pro', icon: '🧘‍♀️', title: 'Yoga & Mobility Pro', desc: '15 Yoga/Mobility moves' },
+      { id: 'halfway', icon: '🛡️', title: 'Halfway Hero', desc: 'Complete 15 days' },
+      { id: 'icon-30', icon: '👑', title: '30-Day Icon', desc: 'Finish all 30 days' },
+      { id: 'gentle-saver', icon: '🪷', title: 'Gentle Flow Saver', desc: 'Use 5-Min Gentle Flow' }
+    ];
+
+    let state = {
+      userName: 'Aanya',
+      selectedDay: 1,
+      selectedExIdx: 0,
+      difficulty: 'beginner', // 'beginner' | 'intermediate' | 'pro'
+      soundEnabled: true,
+      completed: {},
+      dayBonusAwarded: {},
+      xp: 0,
+      unlockedBadges: [],
+      gentleSaverUsed: 0,
+      totalSecondsLogged: 0
+    };
+
+    let timer = {
+      intervalId: null,
+      isRunning: false,
+      isGuided: false,
+      isGentleSaver: false,
+      gentleIdx: 0,
+      sessionXP: 0,
+      phase: 'WORK', // 'WORK' | 'REST' | 'COMPLETED'
+      remaining: 30,
+      total: 30
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore */ }
+    }
+
+    function getWorkDuration(dayObj) {
+      const baseMap = { beginner: 30, intermediate: 45, pro: 60 };
+      return (baseMap[state.difficulty] || 30) + (dayObj ? dayObj.bonusSec : 0);
+    }
+
+    function getRestDuration() {
+      const restMap = { beginner: 20, intermediate: 15, pro: 10 };
+      return restMap[state.difficulty] || 20;
+    }
+
+    /* =====================================================================
+       4. WEB AUDIO API GENTLE MELODIC CHIMES
+    ===================================================================== */
+    let audioCtx = null;
+
+    function playBeep(freq = 660, duration = 0.14, type = 'sine') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* ignore */ }
+    }
+
+    function playCompletionFanfare() {
+      playBeep(523.25, 0.15, 'sine');
+      setTimeout(() => playBeep(659.25, 0.15, 'sine'), 130);
+      setTimeout(() => playBeep(783.99, 0.28, 'sine'), 260);
+    }
+
+    function playVictoryChime() {
+      playBeep(523.25, 0.14, 'triangle');
+      setTimeout(() => playBeep(659.25, 0.14, 'triangle'), 120);
+      setTimeout(() => playBeep(783.99, 0.16, 'triangle'), 240);
+      setTimeout(() => playBeep(1046.5, 0.34, 'triangle'), 360);
+    }
+
+    /* =====================================================================
+       4B. CANVAS CONFETTI, FLOATING +XP, RANKS & BADGE ENGINE
+    ===================================================================== */
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function fireConfetti(intensity = 55) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#f43f5e', '#ec4899', '#a855f7', '#2dd4bf', '#f59e0b', '#ffffff'];
+
+      for (let i = 0; i < intensity; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 90,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 14,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 1
+        });
+      }
+
+      if (!confettiAnimId) {
+        const renderLoop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles = confettiParticles.filter(p => p.life > 0.02);
+          confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.32;
+            p.rot += p.vrot;
+            p.life -= 0.014;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(renderLoop);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiAnimId = null;
+          }
+        };
+        confettiAnimId = requestAnimationFrame(renderLoop);
+      }
+    }
+
+    function spawnFloatingXP(amount, x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const tag = document.createElement('div');
+      tag.className = 'xp-float-tag';
+      tag.textContent = `+${amount} XP`;
+      tag.style.left = `${x}px`;
+      tag.style.top = `${y}px`;
+      document.body.appendChild(tag);
+      setTimeout(() => tag.remove(), 1100);
+    }
+
+    function getRankForXP(xp) {
+      let current = RANKS[0];
+      for (const r of RANKS) {
+        if (xp >= r.minXP) current = r;
+      }
+      return current;
+    }
+
+    function awardXP(amount, clientX, clientY) {
+      const oldRank = getRankForXP(state.xp);
+      state.xp += amount;
+      timer.sessionXP += amount;
+      document.getElementById('fs-xp-pill').textContent = `+${timer.sessionXP} XP Session`;
+      spawnFloatingXP(amount, clientX || window.innerWidth / 2, clientY || window.innerHeight * 0.42);
+      renderRankUI();
+
+      const newRank = getRankForXP(state.xp);
+      if (newRank.level > oldRank.level) {
+        setTimeout(() => openLevelUpModal(newRank), 450);
+      }
+      saveState();
+    }
+
+    function renderRankUI() {
+      const rank = getRankForXP(state.xp);
+      const nextRank = RANKS.find(r => r.level === rank.level + 1);
+      document.getElementById('hero-rank-badge').textContent = `LVL ${rank.level} • ${rank.name.toUpperCase()}`;
+      document.getElementById('hero-xp-current').textContent = state.xp;
+
+      if (nextRank) {
+        const span = nextRank.minXP - rank.minXP;
+        const pct = Math.min(100, Math.round(((state.xp - rank.minXP) / span) * 100));
+        document.getElementById('hero-xp-next').textContent = `${nextRank.minXP - state.xp} XP to ${nextRank.name}`;
+        document.getElementById('hero-xp-bar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('hero-xp-next').textContent = 'MAX RANK ACHIEVED';
+        document.getElementById('hero-xp-bar').style.width = '100%';
+      }
+    }
+
+    function openLevelUpModal(rank) {
+      document.getElementById('lu-rank-title').textContent = `LVL ${rank.level} • ${rank.name.toUpperCase()}`;
+      const m = document.getElementById('levelup-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      playVictoryChime();
+      fireConfetti(90);
+    }
+
+    function closeLevelUpModal() {
+      const m = document.getElementById('levelup-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let badgeToastTimer = null;
+    function showBadgeToast(badge) {
+      document.getElementById('badge-toast-icon').textContent = badge.icon;
+      document.getElementById('badge-toast-title').textContent = badge.title;
+      const el = document.getElementById('badge-toast');
+      el.classList.remove('translate-x-[130%]', 'opacity-0');
+      playVictoryChime();
+      fireConfetti(70);
+      clearTimeout(badgeToastTimer);
+      badgeToastTimer = setTimeout(() => {
+        el.classList.add('translate-x-[130%]', 'opacity-0');
+      }, 3600);
+    }
+
+    function checkAndUnlockBadges(completedExercises, completedDays, maxStreak, flowMovesCount) {
+      const unlock = (id) => {
+        if (!state.unlockedBadges.includes(id)) {
+          state.unlockedBadges.push(id);
+          const b = BADGES.find(x => x.id === id);
+          if (b) showBadgeToast(b);
+        }
+      };
+      if (completedExercises >= 1) unlock('first-move');
+      if (maxStreak >= 3) unlock('streak-3');
+      if (maxStreak >= 7) unlock('streak-7');
+      if (flowMovesCount >= 15) unlock('yoga-pro');
+      if (completedDays >= 15) unlock('halfway');
+      if (completedDays >= 30) unlock('icon-30');
+      if (state.gentleSaverUsed >= 1) unlock('gentle-saver');
+      renderBadgeVault();
+    }
+
+    function renderBadgeVault() {
+      document.getElementById('badge-count-pill').textContent = `${state.unlockedBadges.length} / ${BADGES.length}`;
+      document.getElementById('badge-vault-grid').innerHTML = BADGES.map(b => {
+        const unlocked = state.unlockedBadges.includes(b.id);
+        return `
+          <div class="p-3 rounded-2xl border transition-all flex items-center gap-2.5 ${
+            unlocked
+              ? 'badge-unlocked-card text-white'
+              : 'bg-slate-900/45 border-white/5 text-slate-500 opacity-65'
+          }">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 ${
+              unlocked ? 'bg-amber-400/20 border border-amber-400/40' : 'bg-slate-800/80 grayscale'
+            }">${b.icon}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold truncate ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${b.title}</div>
+              <div class="text-[10px] truncate text-slate-400">${b.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDayCompleteModal(dayNum, bonusXP, totalMoves, streak) {
+      document.getElementById('dc-title').textContent = `Day ${dayNum} Complete!`;
+      document.getElementById('dc-subtitle').textContent = `Amazing strength and grace, ${state.userName}. You showed up for yourself today!`;
+      document.getElementById('dc-xp').textContent = `+${bonusXP}`;
+      document.getElementById('dc-moves').textContent = `${totalMoves} / ${totalMoves}`;
+      document.getElementById('dc-streak').textContent = streak;
+      const m = document.getElementById('day-complete-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      playVictoryChime();
+      fireConfetti(110);
+    }
+
+    function closeDayCompleteModal() {
+      const m = document.getElementById('day-complete-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function continueToNextDay() {
+      closeDayCompleteModal();
+      const nextDay = Math.min(30, state.selectedDay + 1);
+      selectDay(nextDay);
+      showToast(`Loaded Day ${nextDay} — Let's flow!`);
+    }
+
+    /* =====================================================================
+       5-MIN GENTLE FLOW SAVER (FOR BUSY OR LOW-ENERGY / PERIOD DAYS)
+    ===================================================================== */
+    function startGentleFlowSaver() {
+      stopTimer();
+      timer.isGuided = true;
+      timer.isGentleSaver = true;
+      timer.gentleIdx = 0;
+      timer.sessionXP = 0;
+      state.gentleSaverUsed += 1;
+      awardXP(50);
+      loadGentleFlowStep(0, true);
+      openStudioOverlay(false);
+      updateDashboardStats();
+      showToast('🪷 5-Min Gentle Flow Saver Active (+50 XP)!');
+    }
+
+    function loadGentleFlowStep(idx, autoStart = false) {
+      stopTimer();
+      timer.gentleIdx = idx;
+      const exKey = GENTLE_FLOW_EXERCISES[idx] || GENTLE_FLOW_EXERCISES[0];
+      const ex = EXERCISE_DB[exKey];
+
+      timer.phase = 'WORK';
+      timer.total = 60; // 4 gentle moves x 60s + 15s rests = ~5 mins
+      timer.remaining = 60;
+
+      document.getElementById('stage-exercise-name').textContent = ex.name;
+      document.getElementById('stage-category-badge').textContent = ex.category;
+      document.getElementById('stage-category-badge').className = getCategoryBadgeClasses(ex.category, false);
+      document.getElementById('stage-muscle-badge').textContent = ex.muscle;
+      document.getElementById('stage-form-cue').textContent = ex.cue;
+      document.getElementById('stage-breathing-tip').textContent = ex.breathing;
+      document.getElementById('stage-svg-container').innerHTML = getExerciseSVG(exKey);
+
+      syncStageToOverlay();
+      updateTimerUI();
+      if (autoStart) startTimer();
+    }
+
+    /* =====================================================================
+       5. EDITABLE USER NAME & DUAL FULL-SCREEN CONTROLS
+    ===================================================================== */
+    function renderUserName() {
+      const name = (state.userName || 'Aanya').trim() || 'Aanya';
+      const initial = name.charAt(0).toUpperCase();
+      document.getElementById('nav-avatar').textContent = initial;
+      document.getElementById('nav-user-name').textContent = name;
+      document.getElementById('hero-user-name').textContent = name;
+      document.getElementById('hero-blueprint-label').textContent = `${name}'s 30-Day Strength, Mobility & Yoga Blueprint`;
+      document.getElementById('fs-user-badge').textContent = name;
+    }
+
+    function openNameModal() {
+      const modal = document.getElementById('name-modal');
+      const input = document.getElementById('input-user-name');
+      input.value = state.userName || 'Aanya';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeNameModal() {
+      const modal = document.getElementById('name-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveUserName() {
+      const input = document.getElementById('input-user-name');
+      const val = input.value.trim();
+      state.userName = val || 'Aanya';
+      saveState();
+      renderUserName();
+      closeNameModal();
+      showToast(`Welcome, ${state.userName}!`);
+    }
+
+    function toggleBrowserFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast('Browser blocked native fullscreen — try Studio Overlay!');
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {
+        showToast('Fullscreen not supported in this frame');
+      }
+    }
+
+    function syncFullscreenButton() {
+      const isFs = Boolean(document.fullscreenElement);
+      document.getElementById('nav-fs-label').textContent = isFs ? 'Exit Full Screen' : 'Full Screen';
+      document.getElementById('nav-fs-icon').innerHTML = isFs
+        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>`
+        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>`;
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function openStudioOverlay(enterNativeFs = false) {
+      const overlay = document.getElementById('studio-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      syncStageToOverlay();
+      if (enterNativeFs && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function closeStudioOverlay() {
+      const overlay = document.getElementById('studio-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (timer.isGentleSaver) {
+        timer.isGentleSaver = false;
+        loadExerciseIntoStage(state.selectedDay, state.selectedExIdx, false);
+      }
+    }
+
+    /* =====================================================================
+       6. TIMER ENGINE (MAIN STAGE + FULL-SCREEN OVERLAY SYNCED)
+    ===================================================================== */
+    const MAIN_RING_CIRC = 2 * Math.PI * 78; // 490.09
+    const FS_RING_CIRC = 2 * Math.PI * 96;   // 603.19
+
+    function loadExerciseIntoStage(dayNum, exIdx, autoStart = false) {
+      stopTimer();
+      timer.isGentleSaver = false;
+      state.selectedDay = dayNum;
+      state.selectedExIdx = exIdx;
+      saveState();
+
+      const dayObj = PLAN_30_DAYS[dayNum - 1];
+      const exKey = dayObj.exercises[exIdx] || dayObj.exercises[0];
+      const ex = EXERCISE_DB[exKey];
+
+      timer.phase = 'WORK';
+      timer.total = getWorkDuration(dayObj);
+      timer.remaining = timer.total;
+
+      // Update Main Stage
+      document.getElementById('stage-exercise-name').textContent = ex.name;
+      document.getElementById('stage-category-badge').textContent = ex.category;
+      document.getElementById('stage-category-badge').className = getCategoryBadgeClasses(ex.category, false);
+      document.getElementById('stage-muscle-badge').textContent = ex.muscle;
+      document.getElementById('stage-form-cue').textContent = ex.cue;
+      document.getElementById('stage-breathing-tip').textContent = ex.breathing;
+      document.getElementById('stage-svg-container').innerHTML = getExerciseSVG(exKey);
+
+      syncStageToOverlay();
+      updateTimerUI();
+      renderExerciseList();
+
+      if (autoStart) startTimer();
+    }
+
+    function syncStageToOverlay() {
+      let exKey, nextKey, totalLen, currentIdx, label;
+      if (timer.isGentleSaver) {
+        totalLen = GENTLE_FLOW_EXERCISES.length;
+        currentIdx = timer.gentleIdx;
+        exKey = GENTLE_FLOW_EXERCISES[currentIdx] || GENTLE_FLOW_EXERCISES[0];
+        nextKey = GENTLE_FLOW_EXERCISES[currentIdx + 1];
+        label = '🪷 5-Min Gentle Flow Saver';
+      } else {
+        const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+        totalLen = dayObj.exercises.length;
+        currentIdx = state.selectedExIdx;
+        exKey = dayObj.exercises[currentIdx] || dayObj.exercises[0];
+        nextKey = dayObj.exercises[currentIdx + 1];
+        label = `Day ${dayObj.day} — ${dayObj.title}`;
+      }
+
+      const ex = EXERCISE_DB[exKey];
+      document.getElementById('fs-day-label').textContent = label;
+      document.getElementById('fs-session-count').textContent = `${currentIdx + 1} / ${totalLen}`;
+      document.getElementById('fs-session-bar').style.width = `${Math.round(((currentIdx + 1) / totalLen) * 100)}%`;
+
+      document.getElementById('fs-svg-container').innerHTML = getExerciseSVG(exKey);
+      document.getElementById('fs-exercise-name').textContent = ex.name;
+      document.getElementById('fs-category-badge').textContent = ex.category;
+      document.getElementById('fs-category-badge').className = getCategoryBadgeClasses(ex.category, true);
+      document.getElementById('fs-muscle-badge').textContent = ex.muscle;
+      document.getElementById('fs-reps-badge').textContent = ex.reps[state.difficulty] || ex.reps.beginner;
+      document.getElementById('fs-form-cue').textContent = ex.cue;
+      document.getElementById('fs-up-next').textContent = nextKey ? EXERCISE_DB[nextKey].name : 'Session Complete!';
+    }
+
+    function startFullDayWorkout() {
+      timer.isGuided = true;
+      timer.isGentleSaver = false;
+      timer.sessionXP = 0;
+      document.getElementById('fs-xp-pill').textContent = `+0 XP Session`;
+      const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+      const doneSet = new Set(state.completed[`day-${state.selectedDay}`] || []);
+      let startIdx = dayObj.exercises.findIndex((_, i) => !doneSet.has(i));
+      if (startIdx === -1) startIdx = 0;
+
+      loadExerciseIntoStage(state.selectedDay, startIdx, true);
+      openStudioOverlay(false);
+      showToast(`Guided Session Started — Day ${state.selectedDay}`);
+    }
+
+    function toggleTimer() {
+      if (timer.isRunning) {
+        stopTimer();
+      } else {
+        if (timer.phase === 'COMPLETED') resetCurrentTimer();
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (timer.isRunning) return;
+      timer.isRunning = true;
+      playBeep(587.33, 0.12);
+      updateTimerUI();
+
+      timer.intervalId = setInterval(() => {
+        timer.remaining -= 1;
+
+        if (timer.phase === 'WORK') {
+          state.totalSecondsLogged += 1;
+          if (state.totalSecondsLogged % 10 === 0) {
+            saveState();
+            updateDashboardStats();
+          }
+        }
+
+        if (timer.remaining <= 3 && timer.remaining > 0) {
+          playBeep(783.99, 0.09);
+        }
+
+        if (timer.remaining <= 0) {
+          handlePhaseComplete();
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timer.intervalId) {
+        clearInterval(timer.intervalId);
+        timer.intervalId = null;
+      }
+      timer.isRunning = false;
+      updateTimerUI();
+    }
+
+    function resetCurrentTimer() {
+      stopTimer();
+      timer.phase = 'WORK';
+      if (timer.isGentleSaver) {
+        timer.total = 60;
+      } else {
+        const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+        timer.total = getWorkDuration(dayObj);
+      }
+      timer.remaining = timer.total;
+      updateTimerUI();
+    }
+
+    function addTenSeconds() {
+      timer.remaining += 10;
+      timer.total = Math.max(timer.total, timer.remaining);
+      updateTimerUI();
+    }
+
+    function prevExercise() {
+      if (timer.isGentleSaver) {
+        if (timer.gentleIdx > 0) loadGentleFlowStep(timer.gentleIdx - 1, timer.isGuided);
+        return;
+      }
+      if (state.selectedExIdx > 0) {
+        loadExerciseIntoStage(state.selectedDay, state.selectedExIdx - 1, timer.isGuided);
+      }
+    }
+
+    function skipToNextExercise() {
+      if (timer.isGentleSaver) {
+        if (timer.gentleIdx + 1 < GENTLE_FLOW_EXERCISES.length) {
+          loadGentleFlowStep(timer.gentleIdx + 1, timer.isGuided);
+        } else {
+          stopTimer();
+          timer.phase = 'COMPLETED';
+          timer.remaining = 0;
+          updateTimerUI();
+          showToast(`Gentle Flow Complete, ${state.userName}!`);
+        }
+        return;
+      }
+      const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+      if (state.selectedExIdx + 1 < dayObj.exercises.length) {
+        loadExerciseIntoStage(state.selectedDay, state.selectedExIdx + 1, timer.isGuided);
+      } else {
+        stopTimer();
+        timer.phase = 'COMPLETED';
+        timer.remaining = 0;
+        updateTimerUI();
+        showToast(`Day ${state.selectedDay} Complete, ${state.userName}!`);
+      }
+    }
+
+    function handlePhaseComplete() {
+      if (timer.isGentleSaver) {
+        if (timer.phase === 'WORK') {
+          playCompletionFanfare();
+          const hasNext = timer.gentleIdx + 1 < GENTLE_FLOW_EXERCISES.length;
+          if (hasNext) {
+            timer.phase = 'REST';
+            timer.total = 15;
+            timer.remaining = 15;
+            updateTimerUI();
+          } else {
+            stopTimer();
+            timer.phase = 'COMPLETED';
+            timer.remaining = 0;
+            timer.isGuided = false;
+            updateTimerUI();
+            fireConfetti(60);
+            showToast(`🪷 5-Min Gentle Flow Complete, ${state.userName}!`);
+          }
+        } else if (timer.phase === 'REST') {
+          loadGentleFlowStep(timer.gentleIdx + 1, true);
+        }
+        return;
+      }
+
+      const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+      if (timer.phase === 'WORK') {
+        playCompletionFanfare();
+        markExerciseCompleted(state.selectedDay, state.selectedExIdx, true);
+
+        const hasNext = state.selectedExIdx + 1 < dayObj.exercises.length;
+        if (timer.isGuided && hasNext) {
+          timer.phase = 'REST';
+          timer.total = getRestDuration();
+          timer.remaining = timer.total;
+          updateTimerUI();
+        } else {
+          stopTimer();
+          timer.phase = 'COMPLETED';
+          timer.remaining = 0;
+          timer.isGuided = false;
+          updateTimerUI();
+          showToast(hasNext ? 'Move completed!' : `Day ${state.selectedDay} Complete, ${state.userName}!`);
+        }
+      } else if (timer.phase === 'REST') {
+        const nextIdx = state.selectedExIdx + 1;
+        if (nextIdx < dayObj.exercises.length) {
+          loadExerciseIntoStage(state.selectedDay, nextIdx, true);
+        } else {
+          stopTimer();
+          timer.phase = 'COMPLETED';
+          timer.isGuided = false;
+          updateTimerUI();
+        }
+      }
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(timer.remaining / 60);
+      const secs = timer.remaining % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const progress = timer.total > 0 ? timer.remaining / timer.total : 0;
+
+      document.getElementById('timer-display').textContent = formatted;
+      document.getElementById('fs-timer-display').textContent = formatted;
+      document.getElementById('timer-ring').style.strokeDashoffset = MAIN_RING_CIRC * (1 - progress);
+      document.getElementById('fs-timer-ring').style.strokeDashoffset = FS_RING_CIRC * (1 - progress);
+
+      const playText = timer.isRunning ? 'Pause' : 'Play';
+      document.getElementById('timer-play-label').textContent = playText;
+      document.getElementById('fs-play-label').textContent = playText;
+
+      const mainBadge = document.getElementById('stage-phase-badge');
+      const fsBadge = document.getElementById('fs-phase-badge');
+      const mainSub = document.getElementById('timer-sublabel');
+      const fsSub = document.getElementById('fs-timer-sublabel');
+      const mainRing = document.getElementById('timer-ring');
+      const fsRing = document.getElementById('fs-timer-ring');
+
+      if (timer.phase === 'WORK') {
+        mainRing.setAttribute('stroke', '#f43f5e');
+        fsRing.setAttribute('stroke', '#f43f5e');
+        mainBadge.textContent = fsBadge.textContent = 'WORK';
+        mainBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        fsBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        mainSub.textContent = fsSub.textContent = timer.isRunning ? 'Stay strong & steady' : 'Ready to begin';
+      } else if (timer.phase === 'REST') {
+        mainRing.setAttribute('stroke', '#a855f7');
+        fsRing.setAttribute('stroke', '#a855f7');
+        mainBadge.textContent = fsBadge.textContent = 'REST';
+        mainBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30';
+        fsBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-violet-500/20 text-violet-300 border border-violet-500/40';
+        mainSub.textContent = fsSub.textContent = 'Breathe & recover';
+      } else {
+        mainRing.setAttribute('stroke', '#2dd4bf');
+        fsRing.setAttribute('stroke', '#2dd4bf');
+        mainBadge.textContent = fsBadge.textContent = 'COMPLETED';
+        mainBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30';
+        fsBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-teal-500/20 text-teal-300 border border-teal-500/40';
+        mainSub.textContent = fsSub.textContent = 'Session complete!';
+      }
+    }
+
+    /* =====================================================================
+       7. TRACKER, KPI STATS & RENDERERS (ZERO CALORIES)
+    ===================================================================== */
+    function markExerciseCompleted(dayNum, exIdx, forceTrue = null, evt = null) {
+      const key = `day-${dayNum}`;
+      const list = new Set(state.completed[key] || []);
+      const dayObj = PLAN_30_DAYS[dayNum - 1];
+      let newlyCompleted = false;
+
+      if (forceTrue === true) {
+        if (!list.has(exIdx)) newlyCompleted = true;
+        list.add(exIdx);
+      } else if (list.has(exIdx)) {
+        list.delete(exIdx);
+      } else {
+        list.add(exIdx);
+        newlyCompleted = true;
+        state.totalSecondsLogged += getWorkDuration(dayObj);
+      }
+
+      state.completed[key] = Array.from(list);
+
+      if (newlyCompleted) {
+        const cx = evt ? evt.clientX : window.innerWidth / 2;
+        const cy = evt ? evt.clientY : window.innerHeight * 0.45;
+        awardXP(25, cx, cy);
+        playCompletionFanfare();
+        fireConfetti(35);
+
+        // Full Day Completion Bonus (+150 XP) & Celebration Modal
+        if (list.size >= dayObj.exercises.length && !state.dayBonusAwarded[key]) {
+          state.dayBonusAwarded[key] = true;
+          awardXP(150);
+          const stats = updateDashboardStats();
+          setTimeout(() => openDayCompleteModal(dayNum, 150, dayObj.exercises.length, stats.maxStreak), 420);
+        }
+      }
+
+      saveState();
+      renderExerciseList(newlyCompleted ? exIdx : -1);
+      renderCalendar();
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      let totalExercises = 0;
+      let completedExercises = 0;
+      let completedDays = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      let strengthMovesCount = 0;
+      let flowMovesCount = 0;
+
+      PLAN_30_DAYS.forEach(d => {
+        totalExercises += d.exercises.length;
+        const doneArr = state.completed[`day-${d.day}`] || [];
+        completedExercises += doneArr.length;
+
+        doneArr.forEach(idx => {
+          const exKey = d.exercises[idx];
+          const cat = EXERCISE_DB[exKey]?.category;
+          if (cat === 'STRENGTH') strengthMovesCount += 1;
+          else if (cat === 'MOBILITY' || cat === 'YOGA') flowMovesCount += 1;
+        });
+
+        if (doneArr.length >= d.exercises.length) {
+          completedDays += 1;
+          streak += 1;
+          if (streak > maxStreak) maxStreak = streak;
+        } else {
+          streak = 0;
+        }
+      });
+
+      const pct = totalExercises > 0 ? Math.round((completedExercises / totalExercises) * 100) : 0;
+      document.getElementById('stat-overall-pct').textContent = `${pct}%`;
+      document.getElementById('stat-overall-bar').style.width = `${pct}%`;
+      document.getElementById('stat-exercises-count').textContent = `${completedExercises} of ${totalExercises} moves`;
+      document.getElementById('stat-days-done').textContent = completedDays;
+      document.getElementById('stat-streak').textContent = maxStreak;
+      document.getElementById('stat-minutes').textContent = Math.floor(state.totalSecondsLogged / 60);
+      document.getElementById('stat-strength-count').textContent = strengthMovesCount;
+      document.getElementById('stat-flow-count').textContent = flowMovesCount;
+
+      const flameSvg = document.getElementById('streak-flame-svg');
+      if (flameSvg) {
+        if (maxStreak > 0) flameSvg.classList.add('flame-active', 'text-rose-400');
+        else flameSvg.classList.remove('flame-active');
+      }
+
+      checkAndUnlockBadges(completedExercises, completedDays, maxStreak, flowMovesCount);
+      return { completedExercises, completedDays, maxStreak, strengthMovesCount, flowMovesCount };
+    }
+
+    function selectDay(dayNum) {
+      timer.isGuided = false;
+      timer.isGentleSaver = false;
+      loadExerciseIntoStage(dayNum, 0, false);
+      renderCalendar();
+    }
+
+    function renderExerciseList(flashIdx = -1) {
+      const dayObj = PLAN_30_DAYS[state.selectedDay - 1];
+      const doneSet = new Set(state.completed[`day-${dayObj.day}`] || []);
+      const workSec = getWorkDuration(dayObj);
+
+      document.getElementById('day-week-label').textContent = `Week ${dayObj.week} • ${dayObj.weekTitle}`;
+      document.getElementById('day-title').textContent = `Day ${dayObj.day} — ${dayObj.title}`;
+
+      const doneCount = doneSet.size;
+      const totalCount = dayObj.exercises.length;
+      document.getElementById('day-progress-text').textContent = `${doneCount} / ${totalCount} Done`;
+      document.getElementById('day-progress-bar').style.width = `${Math.round((doneCount / totalCount) * 100)}%`;
+
+      document.getElementById('exercise-list').innerHTML = dayObj.exercises.map((exKey, idx) => {
+        const ex = EXERCISE_DB[exKey];
+        const isDone = doneSet.has(idx);
+        const isActive = idx === state.selectedExIdx;
+        const repText = ex.reps[state.difficulty] || ex.reps.beginner;
+        const flashClass = idx === flashIdx ? 'card-reward-flash' : '';
+        const catBadge = getCategoryBadgeClasses(ex.category, false);
+
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl border transition-all ${flashClass} ${
+            isActive
+              ? 'bg-rose-500/10 border-rose-500/45 shadow-lg shadow-rose-500/10'
+              : 'bg-slate-900/55 border-white/5 hover:border-violet-500/35'
+          }">
+            <button onclick="markExerciseCompleted(${dayObj.day}, ${idx}, null, event)" aria-label="Toggle ${ex.name}"
+              class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 transition-all ${
+                isDone ? 'bg-teal-400 border-teal-400 text-slate-950' : 'border-slate-600 hover:border-rose-400'
+              }">
+              ${isDone ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+            </button>
+
+            <div onclick="loadExerciseIntoStage(${dayObj.day}, ${idx}, false)" class="w-14 h-12 rounded-xl bg-slate-950/70 border border-white/5 p-1 shrink-0 cursor-pointer">
+              ${getExerciseSVG(exKey)}
+            </div>
+
+            <div onclick="loadExerciseIntoStage(${dayObj.day}, ${idx}, false)" class="flex-1 min-w-0 cursor-pointer">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h4 class="text-sm font-bold truncate ${isDone ? 'line-through text-slate-500' : 'text-white'}">${ex.name}</h4>
+                <span class="${catBadge}">${ex.category}</span>
+                <span class="text-[10px] font-mono-num font-bold text-amber-400/90">+25 XP</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-slate-400">
+                <span class="font-mono-num font-bold text-rose-400">${workSec}s</span>
+                <span>•</span>
+                <span class="text-teal-300 font-semibold">${repText}</span>
+                <span class="hidden sm:inline">•</span>
+                <span class="hidden sm:inline">${ex.muscle}</span>
+              </div>
+            </div>
+
+            <button onclick="loadExerciseIntoStage(${dayObj.day}, ${idx}, true)"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 transition-all ${
+                isActive
+                  ? 'bg-gradient-to-r from-rose-500 to-fuchsia-500 text-white'
+                  : 'bg-slate-800 text-slate-200 hover:bg-rose-500 hover:text-white'
+              }">
+              Timer
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendar-grid').innerHTML = PLAN_30_DAYS.map(d => {
+        const doneCount = (state.completed[`day-${d.day}`] || []).length;
+        const isComplete = doneCount >= d.exercises.length;
+        const isPartial = doneCount > 0 && doneCount < d.exercises.length;
+        const isSelected = d.day === state.selectedDay;
+
+        let style = 'bg-slate-900/60 border-white/10 text-slate-200';
+        if (isComplete) style = 'bg-teal-500/20 border-teal-400/55 text-teal-300 shadow-[0_0_16px_-4px_rgba(45,212,191,0.5)]';
+        else if (isPartial) style = 'bg-amber-500/15 border-amber-500/45 text-amber-300';
+        else if (d.isRest) style = 'bg-violet-500/12 border-violet-500/30 text-violet-300';
+
+        const ring = isSelected ? 'ring-2 ring-rose-400 ring-offset-2 ring-offset-[#08070f] scale-[1.05] day-active-pulse' : 'hover:scale-105';
+
+        return `
+          <button onclick="selectDay(${d.day})" class="p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center ${style} ${ring}">
+            <span class="text-[10px] font-bold uppercase opacity-70">Day</span>
+            <span class="font-mono-num text-base font-extrabold leading-tight">${d.day}</span>
+            <span class="text-[9px] font-semibold mt-0.5 truncate w-full opacity-80">
+              ${isComplete ? '✓ Done' : d.isRest ? 'Yoga/Flow' : `${doneCount}/${d.exercises.length}`}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function scrollToWeek(weekNum) {
+      const startDay = (weekNum - 1) * 7 + 1;
+      selectDay(startDay);
+      showToast(`Jumped to Week ${weekNum}`);
+    }
+
+    function setDifficulty(level) {
+      state.difficulty = level;
+      saveState();
+      updateDifficultyUI();
+      loadExerciseIntoStage(state.selectedDay, state.selectedExIdx, false);
+      showToast(`Level set to ${level.toUpperCase()}`);
+    }
+
+    function updateDifficultyUI() {
+      const levels = ['beginner', 'intermediate', 'pro'];
+      const labels = { beginner: 'Beginner', intermediate: 'Intermediate', pro: 'Pro' };
+      levels.forEach(lvl => {
+        const btn = document.getElementById(`btn-diff-${lvl}`);
+        if (state.difficulty === lvl) {
+          btn.className = 'px-3.5 py-2 rounded-lg bg-gradient-to-r from-rose-500 to-violet-500 text-white font-extrabold shadow-md transition-all';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-lg text-slate-400 hover:text-white transition-all';
+        }
+      });
+      document.getElementById('calendar-difficulty-tag').textContent = labels[state.difficulty];
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      updateSoundUI();
+      saveState();
+      if (state.soundEnabled) playBeep(660, 0.1);
+    }
+
+    function updateSoundUI() {
+      const iconOn = `<svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>`;
+      const iconOff = `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z"/></svg>`;
+      document.getElementById('btn-sound').innerHTML = state.soundEnabled ? iconOn : iconOff;
+      document.getElementById('btn-fs-sound').innerHTML = state.soundEnabled ? iconOn : iconOff;
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      stopTimer();
+      state.completed = {};
+      state.dayBonusAwarded = {};
+      state.xp = 0;
+      state.unlockedBadges = [];
+      state.gentleSaverUsed = 0;
+      state.totalSecondsLogged = 0;
+      state.selectedDay = 1;
+      state.selectedExIdx = 0;
+      saveState();
+      closeResetModal();
+      renderRankUI();
+      loadExerciseIntoStage(1, 0, false);
+      renderCalendar();
+      updateDashboardStats();
+      showToast('All studio progress reset');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    document.getElementById('input-user-name').addEventListener('keydown', e => {
+      if (e.key === 'Enter') saveUserName();
+    });
+
+    /* =====================================================================
+       8. INITIALIZATION
+    ===================================================================== */
+    window.onload = function () {
+      loadState();
+      renderUserName();
+      renderRankUI();
+      updateDifficultyUI();
+      updateSoundUI();
+      loadExerciseIntoStage(state.selectedDay, state.selectedExIdx, false);
+      renderCalendar();
+      renderBadgeVault();
+      updateDashboardStats();
+    };
+  </script>
+</body>
+</html>
